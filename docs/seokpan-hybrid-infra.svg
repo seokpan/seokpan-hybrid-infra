@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Terraform 관리 범위와 데이터 연결 경로</title>
+  <desc id="desc">bootstrap은 S3 상태 저장소와 실행 역할을 관리합니다. foundation은 네트워크와 데이터베이스, rosa는 클러스터와 Worker 접근 규칙을 관리합니다. Worker에서 MariaDB와 Valkey로 연결하고 온프레미스 백업 VM은 WireGuard를 거쳐 RDS에 접속합니다.</desc>
+  <style>text{font-family:Arial,"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}</style>
+  <defs>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#1558A6"/>
+    </marker>
+    <marker id="arr-violet" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#574491"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#076F63"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#925009"/>
+    </marker>
+    <marker id="arr-steel" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#3E5677"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="900" rx="20" fill="#F8FAFD" stroke="#DCE5EF" stroke-width="1"/>
+  <g id="heading" transform="translate(0 0)">
+    <text x="32" y="56" font-size="35" fill="#152B46" font-weight="700" text-anchor="start" id="txt1">Terraform 관리 범위와 데이터 연결 경로</text>
+    <rect x="888" y="24" width="280" height="39" rx="19" fill="#EDF2F8" stroke="#C4D1E2" stroke-width="1.2"/>
+    <text x="1028.0" y="50" font-size="19" fill="#3E5677" font-weight="700" text-anchor="middle" id="txt2">AWS 서울  /  ap-northeast-2</text>
+  </g>
+  <g id="bootstrap" transform="translate(0 0)">
+    <rect x="32" y="86" width="1136" height="108" rx="15" fill="#EDF2F8" stroke="#C4D1E2" stroke-width="1.6"/>
+    <text x="56" y="131" font-size="28" fill="#3E5677" font-weight="700" text-anchor="start" id="txt3">01   bootstrap</text>
+    <text x="56" y="166" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt4">상태 저장소와 실행 권한</text>
+    <rect x="362" y="102" width="380" height="76" rx="12" fill="white" stroke="#C4D1E2" stroke-width="1.6"/>
+    <rect x="758" y="102" width="389" height="76" rx="12" fill="white" stroke="#C4D1E2" stroke-width="1.6"/>
+    <text x="381" y="133" font-size="23" fill="#3E5677" font-weight="700" text-anchor="start" id="txt5">S3 버킷 1개</text>
+    <text x="381" y="164" font-size="20" fill="#314D69" font-weight="400" text-anchor="start" id="txt6">루트별 State 파일과 잠금 분리</text>
+    <text x="777" y="133" font-size="23" fill="#3E5677" font-weight="700" text-anchor="start" id="txt7">IAM 실행 역할 3개</text>
+    <text x="777" y="164" font-size="20" fill="#314D69" font-weight="400" text-anchor="start" id="txt8">MFA 인증 후 역할별 임시 세션 사용</text>
+  </g>
+  <g id="foundation" transform="translate(0 0)">
+    <rect x="32" y="219" width="517" height="360" rx="16" fill="#EAF2FF" stroke="#B5CDF1" stroke-width="1.6"/>
+    <text x="54" y="259" font-size="27" fill="#1558A6" font-weight="700" text-anchor="start" id="txt9">02   foundation   /   AWS 공통 인프라</text>
+    <rect x="52" y="279" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#B5CDF1" stroke-width="1.3"/>
+    <text x="70" y="314.5" font-size="23" fill="#1558A6" font-weight="700" text-anchor="start" id="txt10">네트워크와 VPN</text>
+    <text x="70" y="345.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt11">VPC · 서브넷 · NAT Gateway · VPN EC2</text>
+    <rect x="52" y="376" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#B5CDF1" stroke-width="1.3"/>
+    <text x="70" y="411.5" font-size="23" fill="#1558A6" font-weight="700" text-anchor="start" id="txt12">데이터와 백업</text>
+    <text x="70" y="442.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt13">RDS for MariaDB · Valkey · 백업용 S3</text>
+    <rect x="52" y="473" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#B5CDF1" stroke-width="1.3"/>
+    <text x="70" y="508.5" font-size="23" fill="#1558A6" font-weight="700" text-anchor="start" id="txt14">공통 권한과 이미지 저장소</text>
+    <text x="70" y="539.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt15">ROSA 계정 역할 · ECR · CI 권한</text>
+  </g>
+  <g id="rosa" transform="translate(0 0)">
+    <rect x="651" y="219" width="517" height="360" rx="16" fill="#F1EEFC" stroke="#D1C7EC" stroke-width="1.6"/>
+    <text x="673" y="259" font-size="27" fill="#574491" font-weight="700" text-anchor="start" id="txt16">03   rosa   /   클러스터와 접근 규칙</text>
+    <rect x="671" y="279" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#D1C7EC" stroke-width="1.3"/>
+    <text x="689" y="314.5" font-size="23" fill="#574491" font-weight="700" text-anchor="start" id="txt17">ROSA Classic  ·  가용 영역 3곳</text>
+    <text x="689" y="345.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt18">Control Plane 3대 · Infra 3대 · Compute 3대</text>
+    <rect x="671" y="376" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#D1C7EC" stroke-width="1.3"/>
+    <text x="689" y="411.5" font-size="23" fill="#574491" font-weight="700" text-anchor="start" id="txt19">클러스터별 인증과 권한</text>
+    <text x="689" y="442.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt20">OIDC 공급자 · Operator IAM 역할</text>
+    <rect x="671" y="473" width="477" height="86" rx="11" fill="#FFFFFF" stroke="#D1C7EC" stroke-width="1.3"/>
+    <text x="689" y="508.5" font-size="23" fill="#574491" font-weight="700" text-anchor="start" id="txt21">Worker 접근 규칙 2개</text>
+    <text x="689" y="539.5" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt22">현재 클러스터의 Worker 보안 그룹을 확인</text>
+    <path d="M550 396 H648" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+    <text x="600" y="374" font-size="21" fill="#3E5677" font-weight="700" text-anchor="middle" id="txt23">입력</text>
+    <text x="600" y="429" font-size="21" fill="#3E5677" font-weight="700" text-anchor="middle" id="txt24">전달</text>
+    <text x="600" y="614" font-size="22" fill="#314D69" font-weight="400" text-anchor="middle" id="txt25">foundation에서 서브넷 ID, IAM 역할 ARN, 데이터 보안 그룹 ID 등을 추려 rosa에 전달합니다.</text>
+  </g>
+  <g id="access" transform="translate(0 0)">
+    <rect x="32" y="641" width="1136" height="226" rx="16" fill="#E5F6F2" stroke="#AADBD0" stroke-width="1.6"/>
+    <text x="54" y="681" font-size="27" fill="#076F63" font-weight="700" text-anchor="start" id="txt26">데이터 연결 시험</text>
+    <text x="1146" y="681" font-size="20" fill="#076F63" font-weight="400" text-anchor="end" id="txt27">백업 VM에서 RDS까지 TLS 연결 · 원본 출발지 IP 유지</text>
+    <rect x="54" y="702" width="290" height="58" rx="10" fill="white" stroke="#AADBD0" stroke-width="1.4"/>
+    <text x="199.0" y="739" font-size="22" fill="#076F63" font-weight="700" text-anchor="middle" id="txt28">ROSA 클러스터</text>
+    <path d="M345 731 H489" fill="none" stroke="#076F63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+    <rect x="492" y="702" width="654" height="58" rx="10" fill="white" stroke="#AADBD0" stroke-width="1.4"/>
+    <text x="819.0" y="739" font-size="22" fill="#076F63" font-weight="700" text-anchor="middle" id="txt29">MariaDB  ·  TCP 3306      /      Valkey  ·  TCP 6379</text>
+    <rect x="54" y="788" width="290" height="58" rx="10" fill="white" stroke="#AADBD0" stroke-width="1.4"/>
+    <text x="199.0" y="825" font-size="22" fill="#076F63" font-weight="700" text-anchor="middle" id="txt30">온프레미스 백업 VM</text>
+    <path d="M345 817 H489" fill="none" stroke="#076F63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+    <rect x="492" y="788" width="289" height="58" rx="10" fill="white" stroke="#AADBD0" stroke-width="1.4"/>
+    <text x="636.5" y="825" font-size="22" fill="#076F63" font-weight="700" text-anchor="middle" id="txt31">VPN EC2  ·  WireGuard</text>
+    <path d="M782 817 H888" fill="none" stroke="#076F63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+    <rect x="891" y="788" width="255" height="58" rx="10" fill="white" stroke="#AADBD0" stroke-width="1.4"/>
+    <text x="1018.5" y="825" font-size="22" fill="#076F63" font-weight="700" text-anchor="middle" id="txt32">RDS for MariaDB</text>
+    <text x="416" y="718" font-size="19" fill="#076F63" font-weight="700" text-anchor="middle" id="txt33">TLS 1.3</text>
+    <text x="416" y="804" font-size="19" fill="#076F63" font-weight="700" text-anchor="middle" id="txt34">VPN 터널</text>
+    <text x="833" y="804" font-size="19" fill="#076F63" font-weight="700" text-anchor="middle" id="txt35">DB 접속</text>
+  </g>
+</svg>
